@@ -1,16 +1,65 @@
-# `codex-shell`
+# codex-shell
 
-A declarative, interactive Codex-style demo shell and atomic action playback engine for React.
+**Show off your product running inside Codex — interactive, playable, right on your landing page or docs.**
 
-Design an interactive product walkthrough on an Atlas storyboard board, tune its timing and branching in the live `02 Codex Shell` player, and drop the compiled `CodexScript` JSON directly into your own product page.
+Drop in your real React UI, script the agent conversation and tool calls in plain JSON, and let visitors actually click through your Codex workflow with zero backend and zero live LLM calls.
 
-## Install
+<p align="center">
+  <img src="./assets/demo-hero.gif" alt="Interactive codex-shell demo: user sends a prompt, Codex runs tools, opens a side-panel workspace, waits for the visitor to approve a decision, and updates the UI live" width="100%" />
+</p>
+
+---
+
+## Examples
+
+All three demos below run on the exact same `<CodexShellPlayer />` component and atomic JSON script engine — only the right-hand `renderTab` (and optional `renderCard`) UI changes.
+
+### 1. Side-Panel App & Interactive Decision Gates
+Prefill a prompt, animate tool calls, slide open your app in the Codex side panel, and pause at a real interactive `gate` until the visitor clicks an option in your UI.
+
+<img src="./assets/example-side-panel.png" alt="Interactive side-panel decision workflow inside Codex" width="100%" />
+
+### 2. Inline Action Cards in Chat + Multi-Tab Workspace
+Render custom interactive cards right inside the Codex chat stream (`renderCard`) and open or switch between multiple side-panel tabs (`tab.open`, `tab.activate`).
+
+<img src="./assets/example-inline-cards.png" alt="Inline interactive card inside Codex chat stream" width="100%" />
+
+### 3. Multi-Round Visual Feedback & Live UI Patching
+Let visitors annotate, click, or trigger multi-round edits on your real product interface and watch Codex patch the stage state and stream a summary back.
+
+<img src="./assets/example-visual-review.png" alt="Multi-round visual prototype review inside Codex side panel" width="100%" />
+
+---
+
+## Turn Your Product Into a Demo Like This
+
+Want to showcase your own app, MCP server, or developer tool running inside Codex? **Copy and paste this prompt into your coding agent (Codex, Claude Code, or Cursor) inside your repo:**
+
+```text
+Build an interactive Codex demo for this product using the open-source `codex-shell` package so visitors on our landing page (or a dedicated /demo route) can actually click through how our product works inside Codex.
+
+Steps:
+1. Install `codex-shell` and its peer dependencies:
+   npm install github:kagura-chen/codex-shell react lucide-react
+   Import `"codex-shell/style.css"` alongside `CodexShellPlayer`.
+2. Inspect `node_modules/codex-shell/dist/index.d.ts` to check the exact `CodexScript`, `CodexAction`, `CodexShellChrome`, and `CodexShellPlayer` types.
+3. Inspect our product in this repo and pick 1 high-impact user workflow that best demonstrates our product inside Codex.
+4. Design a crisp, zero-backend `CodexScript` (plain JSON action sequence) with:
+   - `composer.prefill` + a `gate` (`trigger: "composer.send"`) so the visitor clicks Send to start
+   - `chat.userMessage`, `tool.start` / `tool.done`, `panel.open`, and `tab.open`
+   - At least one real interactive `gate` (`trigger: "stage.action"` or `"card.action"`) where the visitor clicks a button in our product UI (or an inline chat card) and calls `ctx.triggerGate(gateId, branchKey)`
+   - `tab.update` (with `statePatch`) to reflect the live result in our UI, followed by a streaming `chat.assistantMessage` (`stream: true`), `chat.waitForStream`, and `thread.complete` (keep `stampTiming="afterStream"` so the completion stamp lands cleanly after streaming finishes)
+5. Mount our real product UI (or a realistic, self-contained interactive preview of it) inside `renderTab` (and `renderCard` if using inline chat cards).
+6. Wire the component into our landing page or a demo route, verify TypeScript/build passes, and test the full clickable flow in a browser.
+```
+
+---
+
+## Quick Start
 
 ```bash
 npm install github:kagura-chen/codex-shell react lucide-react
 ```
-
-## Quick Start
 
 ```tsx
 import {
@@ -20,22 +69,66 @@ import {
 } from "codex-shell";
 import "codex-shell/style.css";
 
-export function ProductWalkthrough({
-  script,
-  chrome,
-}: {
-  script: CodexScript;
-  chrome: CodexShellChrome;
-}) {
+const script: CodexScript = {
+  id: "product-demo",
+  title: "Audit checkout latency",
+  folder: "checkout-api",
+  actions: [
+    {
+      type: "composer.prefill",
+      mention: "$my-tool",
+      text: "Profile the checkout API and open the trace view.",
+    },
+    { type: "gate", id: "send", trigger: "composer.send" },
+    { type: "composer.clear" },
+    {
+      type: "chat.userMessage",
+      id: "u1",
+      mention: "$my-tool",
+      text: "Profile the checkout API and open the trace view.",
+    },
+    { type: "tool.start", id: "t1", summary: "Running checkout trace..." },
+    { type: "wait", ms: 700 },
+    { type: "tool.done", id: "t1", summary: "Captured 142 spans (p95: 840ms)" },
+    { type: "panel.open" },
+    {
+      type: "tab.open",
+      id: "trace",
+      title: "Checkout Trace",
+      brand: "MyApp",
+      surface: "trace",
+      state: { optimized: false },
+    },
+    {
+      type: "gate",
+      id: "apply-fix",
+      trigger: "stage.action",
+      branches: {
+        accept: [
+          { type: "tab.update", id: "trace", statePatch: { optimized: true } },
+          {
+            type: "chat.assistantMessage",
+            id: "a1",
+            stream: true,
+            text: "Batched the N+1 inventory query. Checkout p95 dropped from 840ms to 190ms.",
+          },
+          { type: "chat.waitForStream", messageId: "a1" },
+          { type: "thread.complete" },
+        ],
+      },
+    },
+  ],
+};
+
+export function ProductDemo({ chrome }: { chrome: CodexShellChrome }) {
   return (
     <CodexShellPlayer
       scripts={[script]}
       chrome={chrome}
       renderTab={(tab, ctx) => (
         <YourProductStage
-          tabId={tab.id}
           state={tab.state}
-          onTriggerGate={(gateId, branchKey) => ctx.triggerGate(gateId, branchKey)}
+          onApplyFix={() => ctx.triggerGate("apply-fix", "accept")}
         />
       )}
     />
@@ -43,34 +136,32 @@ export function ProductWalkthrough({
 }
 ```
 
-## From an Atlas Board Link to Runnable Code
-
-When a user shares an Atlas storyboard board link with an external Agent:
-
-1. Read the board's `02 Codex Shell` component via `component_read(board_id, widget_id)`.
-2. Read `data.script` (a standard `CodexScript` object) and `data.chrome` (`CodexShellChrome` labels).
-3. Pass `scripts={[data.script]}` and `chrome={data.chrome}` to `<CodexShellPlayer />`, and supply `renderTab` (and optionally `renderCard`) to render your real product UI driven by `tab.state` and `ctx.triggerGate(gateId, branchKey)`.
-
-No manual export step or scenario-specific script builder is required.
+---
 
 ## Atomic `CodexAction` Primitives
 
-A `CodexScript` is a plain JSON sequence of atomic actions that mirror real Codex interactions:
+<details>
+<summary>View all supported script actions and exports</summary>
 
-- `composer.prefill` / `composer.clear`: Prefill or clear the composer draft with optional lead text, `@`/`$` mention, and context chip.
-- `chat.userMessage` / `chat.assistantMessage` / `chat.waitForStream`: Append user messages (with optional `contextChip`) or streaming assistant messages.
-- `chat.appendCard` / `chat.updateCard`: Insert or patch custom inline cards in the chat stream (rendered via `renderCard`).
-- `tool.start` / `tool.update` / `tool.done`: Display live tool execution rows with spinner and summary updates.
-- `panel.open` / `panel.close` / `sidebar.collapse` / `mobilePane.set`: Control the Codex desktop layout transitions.
-- `tab.open` / `tab.focus` / `tab.update` / `tab.close`: Open, switch, patch state on, or close right-hand side-panel tabs.
-- `stage.updating` / `stage.cursorMove` / `stage.cursorHide`: Control the updating indicator and guided pointer overlay.
-- `wait` / `cue` / `gate` / `thread.complete`: Control timing, director cue events, interactive branching gates, and completion stamp state.
+A `CodexScript` is a plain JSON array of atomic actions:
 
-## Exports
+- **Composer**: `composer.prefill`, `composer.clear`
+- **Chat**: `chat.userMessage`, `chat.assistantMessage`, `chat.waitForStream`, `chat.appendCard`, `chat.updateCard`
+- **Tool rows**: `tool.start`, `tool.update`, `tool.done`
+- **Layout**: `panel.open`, `panel.close`, `sidebar.collapse`, `mobilePane.set`
+- **Side-panel tabs**: `tab.open`, `tab.activate`, `tab.update`, `tab.close`
+- **Stage overlays**: `stage.updating`, `stage.cursorMove`, `stage.cursorHide`
+- **Control flow**: `wait`, `cue`, `gate` (with optional branching), `thread.complete`
 
+**Exports**
 - Components: `CodexShellPlayer`, `CodexShell`, `CodexToolRow`, `CodexDecisionComment`, `CodexInlineDecisionCard`, `CompletionStamp`, `StreamingText`, `StreamingMessageSections`
 - Pure engine functions: `createInitialEngineState`, `applyCodexAction`, `stepUntilPause`, `resolveGateActions`
 - Stylesheet: `codex-shell/style.css`
+
+**Atlas Storyboard Boards**
+If you design your walkthrough on an Atlas storyboard board, your agent can also read `data.script` and `data.chrome` directly from the board's `02 Codex Shell` component via `component_read` and pass them straight into `<CodexShellPlayer />`.
+
+</details>
 
 ## License
 
