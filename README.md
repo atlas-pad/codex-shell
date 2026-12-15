@@ -5,8 +5,16 @@
 Drop in your real React UI, script the agent conversation and tool calls in plain JSON, and let visitors actually click through your Codex workflow with zero backend and zero live LLM calls.
 
 <p align="center">
-  <img src="./assets/demo-hero.gif" alt="Interactive codex-shell demo: user sends a prompt, Codex runs tools, opens a side-panel workspace, waits for the visitor to approve a decision, and updates the UI live" width="100%" />
+  <a href="https://kagura-chen.github.io/codex-shell/"><strong>&#9654; Try the Live Interactive Demo (clickable) &rarr;</strong></a>
 </p>
+
+<p align="center">
+  <a href="https://kagura-chen.github.io/codex-shell/">
+    <img src="./assets/demo-hero.gif" alt="Interactive codex-shell demo — click to open the live playable player" width="100%" />
+  </a>
+</p>
+
+<sub>GitHub READMEs strip JavaScript, so click the preview above to play with all 3 interactive demos live on GitHub Pages.</sub>
 
 ---
 

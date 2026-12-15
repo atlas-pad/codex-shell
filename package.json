@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/kagura-chen/codex-shell.git"
   },
-  "homepage": "https://github.com/kagura-chen/codex-shell#readme",
+  "homepage": "https://kagura-chen.github.io/codex-shell/",
   "bugs": {
     "url": "https://github.com/kagura-chen/codex-shell/issues"
   },
@@ -46,9 +46,11 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.3.0",
     "esbuild": "^0.25.0",
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
+    "react-dom": "^19.3.1",
     "tsx": "^4.19.2",
     "typescript": "^5.8.0"
   },
@@ -59,6 +61,7 @@
     "build": "node scripts/build.mjs",
     "prepare": "npm run build",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "build:demo": "node scripts/build-demo.mjs"
   }
 }
