@@ -18,7 +18,7 @@ Drop in your real React UI, script the agent conversation and tool calls in plai
 
 <sub>GitHub READMEs strip JavaScript, so click the preview above to play with all 3 interactive demos live on GitHub Pages.</sub>
 
-> **Live in production on [Atlas](https://atlas.kagura-agent.com)**: `codex-shell` was built to power the interactive Codex walkthroughs on the **[Atlas homepage](https://atlas.kagura-agent.com)** — *the live scratchpad for humans and agents*. Try it live there to see how a real product embeds interactive side-panel workflows.
+> **Live in production on [AtlasPad](https://atlas.kagura-agent.com)**: `codex-shell` was built to power the interactive Codex walkthroughs on the **[AtlasPad homepage](https://atlas.kagura-agent.com)** — *the live scratchpad for working with agents*. Try it live there to see how a real product embeds interactive side-panel workflows.
 
 ---
 
@@ -170,8 +170,8 @@ A `CodexScript` is a plain JSON array of atomic actions:
 - Pure engine functions: `createInitialEngineState`, `applyCodexAction`, `stepUntilPause`, `resolveGateActions`
 - Stylesheet: `codex-shell/style.css`
 
-**Atlas Storyboard Boards**
-If you design your walkthrough on an Atlas storyboard board, your agent can also read `data.script` and `data.chrome` directly from the board's `02 Codex Shell` component via `component_read` and pass them straight into `<CodexShellPlayer />`.
+**AtlasPad Storyboard Boards**
+If you design your walkthrough on an AtlasPad storyboard board, your agent can also read `data.script` and `data.chrome` directly from the board's `02 Codex Shell` component via `component_read` and pass them straight into `<CodexShellPlayer />`.
 
 </details>
 
