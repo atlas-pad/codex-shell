@@ -18,7 +18,7 @@
 
 <sub>GitHub README 会移除 JavaScript，点击上方预览图即可在 GitHub Pages 上体验全部 3 套完整交互演示。</sub>
 
-> **真实线上案例 — [AtlasPad 官网首页](https://atlas.kagura-agent.com)**：`codex-shell` 最初正是为了驱动 **[AtlasPad（与 Agent 协作的 Live 草稿纸）](https://atlas.kagura-agent.com)** 首页的交互式 Codex 演练而抽离出来的开源库。可以直接打开 [atlas.kagura-agent.com](https://atlas.kagura-agent.com) 体验它在真实产品首页中的完整运行效果。
+> **真实线上案例 — [AtlasPad 官网首页](https://atlaspad.ai)**：`codex-shell` 最初正是为了驱动 **[AtlasPad（与 Agent 协作的 Live 草稿纸）](https://atlaspad.ai)** 首页的交互式 Codex 演练而抽离出来的开源库。可以直接打开 [atlaspad.ai](https://atlaspad.ai) 体验它在真实产品首页中的完整运行效果。
 
 ---
 
@@ -171,7 +171,7 @@ export function ProductDemo({ chrome }: { chrome: CodexShellChrome }) {
 - 样式表：`codex-shell/style.css`
 
 **搭配 AtlasPad 故事板使用**
-如果你在 [AtlasPad](https://atlas.kagura-agent.com) 的故事板白板上设计产品演练，Agent 可以直接通过 `component_read` 读取 `02 Codex Shell` 组件里的 `data.script` 和 `data.chrome`，直接喂给 `<CodexShellPlayer />`。
+如果你在 [AtlasPad](https://atlaspad.ai) 的故事板白板上设计产品演练，Agent 可以直接通过 `component_read` 读取 `02 Codex Shell` 组件里的 `data.script` 和 `data.chrome`，直接喂给 `<CodexShellPlayer />`。
 
 </details>
 
