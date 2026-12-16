@@ -9,11 +9,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/kagura-chen/codex-shell.git"
+    "url": "https://github.com/atlas-pad/codex-shell.git"
   },
-  "homepage": "https://kagura-chen.github.io/codex-shell/",
+  "homepage": "https://atlas-pad.github.io/codex-shell/",
   "bugs": {
-    "url": "https://github.com/kagura-chen/codex-shell/issues"
+    "url": "https://github.com/atlas-pad/codex-shell/issues"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -28,6 +28,7 @@
   "files": [
     "dist",
     "README.md",
+    "README.zh-CN.md",
     "LICENSE"
   ],
   "keywords": [

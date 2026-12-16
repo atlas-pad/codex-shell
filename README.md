@@ -1,20 +1,24 @@
 # codex-shell
 
+**English** | [简体中文](./README.zh-CN.md)
+
 **Show off your product running inside Codex — interactive, playable, right on your landing page or docs.**
 
 Drop in your real React UI, script the agent conversation and tool calls in plain JSON, and let visitors actually click through your Codex workflow with zero backend and zero live LLM calls.
 
 <p align="center">
-  <a href="https://kagura-chen.github.io/codex-shell/"><strong>&#9654; Try the Live Interactive Demo (clickable) &rarr;</strong></a>
+  <a href="https://atlas-pad.github.io/codex-shell/"><strong>&#9654; Try the Live Interactive Demo (clickable) &rarr;</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://kagura-chen.github.io/codex-shell/">
+  <a href="https://atlas-pad.github.io/codex-shell/">
     <img src="./assets/demo-hero.gif" alt="Interactive codex-shell demo — click to open the live playable player" width="100%" />
   </a>
 </p>
 
 <sub>GitHub READMEs strip JavaScript, so click the preview above to play with all 3 interactive demos live on GitHub Pages.</sub>
+
+> **Live in production on [Atlas](https://atlas.kagura-agent.com)**: `codex-shell` was built to power the interactive Codex walkthroughs on the **[Atlas homepage](https://atlas.kagura-agent.com)** — *the live scratchpad for humans and agents*. Try it live there to see how a real product embeds interactive side-panel workflows.
 
 ---
 
@@ -48,7 +52,7 @@ Build an interactive Codex demo for this product using the open-source `codex-sh
 
 Steps:
 1. Install `codex-shell` and its peer dependencies:
-   npm install github:kagura-chen/codex-shell react lucide-react
+   npm install github:atlas-pad/codex-shell react lucide-react
    Import `"codex-shell/style.css"` alongside `CodexShellPlayer`.
 2. Inspect `node_modules/codex-shell/dist/index.d.ts` to check the exact `CodexScript`, `CodexAction`, `CodexShellChrome`, and `CodexShellPlayer` types.
 3. Inspect our product in this repo and pick 1 high-impact user workflow that best demonstrates our product inside Codex.
@@ -66,7 +70,7 @@ Steps:
 ## Quick Start
 
 ```bash
-npm install github:kagura-chen/codex-shell react lucide-react
+npm install github:atlas-pad/codex-shell react lucide-react
 ```
 
 ```tsx

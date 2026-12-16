@@ -17,7 +17,7 @@ export const AGENT_PROMPT = `Build an interactive Codex demo for this product us
 
 Steps:
 1. Install \`codex-shell\` and its peer dependencies:
-   npm install github:kagura-chen/codex-shell react lucide-react
+   npm install github:atlas-pad/codex-shell react lucide-react
    Import \`"codex-shell/style.css"\` alongside \`CodexShellPlayer\`.
 2. Inspect \`node_modules/codex-shell/dist/index.d.ts\` to check the exact \`CodexScript\`, \`CodexAction\`, \`CodexShellChrome\`, and \`CodexShellPlayer\` types.
 3. Inspect our product in this repo and pick 1 high-impact user workflow that best demonstrates our product inside Codex.

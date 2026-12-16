@@ -33,7 +33,7 @@ function DemoApp() {
           <div className="demo-brand">
             <a
               className="demo-brand-name"
-              href="https://github.com/kagura-chen/codex-shell"
+              href="https://github.com/atlas-pad/codex-shell"
               target="_blank"
               rel="noreferrer"
             >
@@ -70,7 +70,7 @@ function DemoApp() {
             </button>
             <a
               className="demo-btn"
-              href="https://github.com/kagura-chen/codex-shell"
+              href="https://github.com/atlas-pad/codex-shell"
               target="_blank"
               rel="noreferrer"
             >
