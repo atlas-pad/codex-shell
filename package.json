@@ -1,5 +1,5 @@
 {
-  "name": "codex-shell",
+  "name": "@atlas-pad/codex-shell",
   "version": "0.1.0",
   "description": "Declarative, interactive Codex-style demo shell and atomic action playback engine for React.",
   "license": "MIT",
@@ -33,12 +33,14 @@
   ],
   "keywords": [
     "codex",
-    "demo",
-    "interactive",
-    "player",
     "react",
+    "interactive-demo",
+    "product-demo",
+    "landing-page",
+    "ai-agent",
+    "mcp",
     "storyboard",
-    "atlas"
+    "atlaspad"
   ],
   "peerDependencies": {
     "lucide-react": ">=0.400.0",
@@ -64,5 +66,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "build:demo": "node scripts/build-demo.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

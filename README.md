@@ -1,5 +1,7 @@
 # codex-shell
 
+[![npm version](https://img.shields.io/npm/v/@atlas-pad/codex-shell?color=1f4d3a)](https://www.npmjs.com/package/@atlas-pad/codex-shell) [![License: MIT](https://img.shields.io/badge/License-MIT-ffdc4a.svg)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-atlaspad.ai-1f4d3a)](https://atlas-pad.github.io/codex-shell/) [![Discord](https://img.shields.io/badge/Discord-Join-5865F2)](https://discord.gg/yRRkJKAUc)
+
 **English** | [简体中文](./README.zh-CN.md)
 
 **Show off your product running inside Codex — interactive, playable, right on your landing page or docs.**
@@ -52,8 +54,8 @@ Build an interactive Codex demo for this product using the open-source `codex-sh
 
 Steps:
 1. Install `codex-shell` and its peer dependencies:
-   npm install github:atlas-pad/codex-shell react lucide-react
-   Import `"codex-shell/style.css"` alongside `CodexShellPlayer`.
+   npm install @atlas-pad/codex-shell react lucide-react
+   Import `"@atlas-pad/codex-shell/style.css"` alongside `CodexShellPlayer`.
 2. Inspect `node_modules/codex-shell/dist/index.d.ts` to check the exact `CodexScript`, `CodexAction`, `CodexShellChrome`, and `CodexShellPlayer` types.
 3. Inspect our product in this repo and pick 1 high-impact user workflow that best demonstrates our product inside Codex.
 4. Design a crisp, zero-backend `CodexScript` (plain JSON action sequence) with:
@@ -70,7 +72,7 @@ Steps:
 ## Quick Start
 
 ```bash
-npm install github:atlas-pad/codex-shell react lucide-react
+npm install @atlas-pad/codex-shell react lucide-react
 ```
 
 ```tsx
@@ -78,8 +80,8 @@ import {
   CodexShellPlayer,
   type CodexScript,
   type CodexShellChrome,
-} from "codex-shell";
-import "codex-shell/style.css";
+} from "@atlas-pad/codex-shell";
+import "@atlas-pad/codex-shell/style.css";
 
 const script: CodexScript = {
   id: "product-demo",
