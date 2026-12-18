@@ -20,7 +20,7 @@ Drop in your real React UI, script the agent conversation and tool calls in plai
 
 <sub>GitHub READMEs strip JavaScript, so click the preview above to play with all 3 interactive demos live on GitHub Pages.</sub>
 
-> **Live in production on [AtlasPad](https://atlaspad.ai)**: `codex-shell` was built to power the interactive Codex walkthroughs on the **[AtlasPad homepage](https://atlaspad.ai)** — *the live scratchpad for working with agents*. Try it live there to see how a real product embeds interactive side-panel workflows.
+> **Live in production on [AtlasPad](https://atlaspad.ai)**: `codex-shell` was built to power the interactive Codex walkthroughs on the **[AtlasPad homepage](https://atlaspad.ai)** — *a shared scratchpad for you and your AI*. Try it live there to see how a real product embeds interactive side-panel workflows.
 
 ---
 
