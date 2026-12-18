@@ -20,7 +20,7 @@
 
 <sub>GitHub README 会移除 JavaScript，点击上方预览图即可在 GitHub Pages 上体验全部 3 套完整交互演示。</sub>
 
-> **真实线上案例 — [AtlasPad 官网首页](https://atlaspad.ai)**：`codex-shell` 最初正是为了驱动 **[AtlasPad（与 Agent 协作的 Live 草稿纸）](https://atlaspad.ai)** 首页的交互式 Codex 演练而抽离出来的开源库。可以直接打开 [atlaspad.ai](https://atlaspad.ai) 体验它在真实产品首页中的完整运行效果。
+> **真实线上案例 — [AtlasPad 官网首页](https://atlaspad.ai)**：`codex-shell` 最初正是为了驱动 **[AtlasPad（和 AI 共用的草稿纸）](https://atlaspad.ai/zh)** 首页的交互式 Codex 演练而抽离出来的开源库。可以直接打开 [atlaspad.ai](https://atlaspad.ai) 体验它在真实产品首页中的完整运行效果。
 
 ---
 
